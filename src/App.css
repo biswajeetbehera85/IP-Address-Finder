@@ -1,0 +1,151 @@
+/* App.css */
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: inherit;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  background: var(--accent-gradient);
+  padding: 3rem 2rem;
+  color: white;
+  border-radius: 20px;
+  box-shadow: var(--shadow-light);
+  position: relative;
+  overflow: hidden;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin: 0;
+  letter-spacing: 1px;
+  animation: slideIn 0.8s ease-out;
+}
+
+/* Shiny effect */
+header::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: rotate(25deg);
+  animation: shine 4s infinite;
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+input {
+  padding: 1rem 1.2rem;
+  width: 65%;
+  border: none;
+  border-radius: 15px 0 0 15px;
+  outline: none;
+  font-size: 1rem;
+  box-shadow: var(--shadow-light);
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+}
+
+button {
+  padding: 1rem 1.8rem;
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  border-radius: 0 15px 15px 0;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: var(--accent-gradient-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* Results Grid */
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.8rem;
+  margin-top: 2rem;
+}
+
+/* Cards */
+.ip-card, .location-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 1s ease;
+}
+
+body.dark .ip-card, 
+body.dark .location-card {
+  background: var(--card-bg-dark);
+}
+
+.ip-card:hover, .location-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Card Headings */
+.ip-card h3, .location-card h3 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+body.dark .ip-card h3, 
+body.dark .location-card h3 {
+  color: #eaeaea;
+}
+
+.ip-card p, .location-card p {
+  margin: 0.5rem 0;
+  color: #555;
+  font-size: 1rem;
+}
+
+body.dark .ip-card p, 
+body.dark .location-card p {
+  color: #ccc;
+}
+
+/* Animations */
+@keyframes shine {
+  from {
+    transform: rotate(25deg) translateX(-100%);
+  }
+  to {
+    transform: rotate(25deg) translateX(100%);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
